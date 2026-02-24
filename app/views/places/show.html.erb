@@ -1,0 +1,30 @@
+<h1><%= @place.name %></h1>
+
+<p>
+  <%= link_to "Back to places", places_path %>
+</p>
+
+<p>
+  <%= link_to "Add a new entry", new_place_entry_path(@place) %>
+</p>
+
+<h2>Entries</h2>
+
+<ul>
+  <% @entries.each do |entry| %>
+    <li>
+      <%= entry.occurred_on %> <%= entry.description %>
+    </li>
+  <% end %>
+</ul><h2>Entries</h2>
+
+<ul>
+  <% @entries.each do |entry| %>
+    <li>
+      <strong><%= entry.occurred_on %></strong> –
+      <%= entry.title %>
+      <br>
+      <%= entry.description %>
+    </li>
+  <% end %>
+</ul>

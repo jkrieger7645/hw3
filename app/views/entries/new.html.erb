@@ -1,0 +1,22 @@
+<h1>New Entry for <%= @place.name %></h1>
+
+<%= form_with model: [@place, @entry] do |f| %>
+  <p>
+    <%= f.label :title %><br>
+    <%= f.text_field :title %>
+  </p>
+
+  <p>
+    <%= f.label :description %><br>
+    <%= f.text_area :description %>
+  </p>
+
+  <p>
+    <%= f.label :occurred_on %><br>
+<%= f.date_field :occurred_on %>
+  </p>
+
+  <p><%= f.submit "Create Entry" %></p>
+<% end %>
+
+<p><%= link_to "Back to place", place_path(@place) %></p>
